@@ -108,8 +108,11 @@ function sendLead(form, payload, onSent) {
   var old = form.querySelector('.lead-error');
   if (old) old.remove();
 
+  var kod = '';
   var ctrl = new AbortController();
-  var timer = setTimeout(function() { ctrl.abort(); }, 15000);
+  var timer = setTimeout(function() { ctrl.abort(); }, 45000);
+  // Formsubmit kan vara långsamt: säg till att det pågår.
+  var slow = setTimeout(function() { if (btn) btn.textContent = 'Skickar, vänta lite till…'; }, 8000);
 
   fetch('https://formsubmit.co/ajax/info@renatum.com', {
     method: 'POST',
@@ -118,19 +121,22 @@ function sendLead(form, payload, onSent) {
     signal: ctrl.signal
   })
   .then(function(r) {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { kod: 'H' + r.status });
     return r.json();
   })
   .then(function(d) {
     // Formsubmit svarar 200 även vid vissa fel, med success "false".
-    if (String(d.success) !== 'true') throw new Error(d.message || 'ej bekräftat');
+    if (String(d.success) !== 'true') throw Object.assign(new Error(d.message || 'ej bekräftat'), { kod: 'S' });
   })
   .then(function() { return true; }, function(err) {
+    // T = tidsgräns, H = felsvar, S = nekat av Formsubmit, F = svaret gick inte att läsa, N = nätverk eller blockerat
+    kod = err.kod || (err.name === 'AbortError' ? 'T' : err.name === 'SyntaxError' ? 'F' : 'N');
     console.error('[Formulär]', err);
     return false;
   })
   .then(function(sent) {
     clearTimeout(timer);
+    clearTimeout(slow);
     delete form.dataset.sending;
     if (btn) { btn.disabled = false; btn.textContent = label; }
     if (sent) { onSent(); return; }
@@ -138,13 +144,13 @@ function sendLead(form, payload, onSent) {
     p.className = 'lead-error';
     p.setAttribute('role', 'alert');
     p.style.cssText = "flex-basis:100%;width:100%;margin:0.8rem 0 0;padding:0.7rem 0.9rem;background:#fff;color:#9b1c1c;border:1px solid #9b1c1c;font-family:'DM Sans',sans-serif;font-size:0.9rem;";
-    p.appendChild(document.createTextNode('Vi kunde inte bekräfta att meddelandet kom fram. Försök igen eller mejla '));
+    p.appendChild(document.createTextNode('Vi fick ingen bekräftelse. Meddelandet kan ändå ha kommit fram. Mejla gärna '));
     var a = document.createElement('a');
     a.href = 'mailto:info@renatum.com';
     a.textContent = 'info@renatum.com';
     a.style.cssText = 'color:inherit;text-decoration:underline;';
     p.appendChild(a);
-    p.appendChild(document.createTextNode('.'));
+    p.appendChild(document.createTextNode(' om du inte får svar. (Felkod ' + kod + ')'));
     form.appendChild(p);
     p.scrollIntoView({ block: 'center' });   // annars kan cookierutan täcka texten
   });
