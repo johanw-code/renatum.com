@@ -3,11 +3,11 @@
 <head>
 <link rel="icon" type="image/svg+xml" href="/sv/favicon.svg">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Beräkna ditt personliga klimatavtryck och klimatkompensera med svensk skog. Enkelt, spårbart och konkret — på några sekunder.">
-<meta name="keywords" content="klimatkompensera, klimatavtryck, co2 privatperson, klimatkompensation Sverige, svensk skog klimat, koldioxidkompensation">
+<meta name="description" content="Beräkna ditt personliga klimatavtryck och se vad som gör störst skillnad. Gratis kalkylator.">
+<meta name="keywords" content="klimatavtryck, co2 privatperson, beräkna utsläpp, klimatkalkylator, minska utsläpp">
 <meta name="author" content="Renatum AB">
-<meta property="og:title" content="Klimatkompensera med svensk skog — Renatum">
-<meta property="og:description" content="Beräkna ditt klimatavtryck och se vad det kostar att kompensera — på några sekunder.">
+<meta property="og:title" content="Beräkna ditt klimatavtryck — Renatum">
+<meta property="og:description" content="Beräkna ditt klimatavtryck och se vad som gör störst skillnad.">
 <meta property="og:type" content="website">
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -32,7 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <link rel="stylesheet" href="cookie-consent.css">
 <link rel="canonical" href="https://renatum.com/sv/klimatkompensera">
-<title>Klimatkompensera med svensk skog — Renatum</title>
+<title>Beräkna ditt klimatavtryck — Renatum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -65,8 +65,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="page">
   <div class="ph">
     <span class="eyebrow">För privatpersoner</span>
-    <h1>Klimatkompensera med <em>svensk skog</em></h1>
-    <p class="sub">Se din klimatpåverkan i siffror — och hur den kan kopplas till verklig klimatnytta.</p>
+    <h1>Beräkna ditt <em>klimatavtryck</em></h1>
+    <p class="sub">Se ungefär hur stora dina utsläpp är och var du kan minska dem mest.</p>
   </div>
 
   <div class="grid">
@@ -101,116 +101,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
-  <div class="results">
+  <div class="results" style="grid-template-columns:1fr;">
     <div class="res-cell">
       <span class="res-label">Dina utsläpp per år</span>
       <span class="res-num" id="resultTons">—</span>
       <span class="res-unit">ton CO₂/år</span>
     </div>
-    <div class="res-cell">
-      <span class="res-label">Full kompensation</span>
-      <span class="res-num" id="resultKrMon">—</span>
-      <span class="res-unit">kr/mån</span>
-    </div>
-    <div class="res-cell">
-      <span class="res-label">Per år</span>
-      <span class="res-num" id="resultKrYear">—</span>
-      <span class="res-unit">kr/år</span>
-    </div>
   </div>
-  <p class="results-note">Schablonberäkning baserad på Naturvårdsverkets genomsnittsvärden. Priset baseras på ca 200 kr/ton CO₂ för konsumenter.</p>
+  <p class="results-note">Förenklad schablonberäkning. Ditt verkliga avtryck kan skilja sig mycket.</p>
 
   <div id="benchmarkMsg" class="benchmark-msg"></div>
-  <p id="benchmarkExtra" style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;font-weight:300;min-height:1.2em;"></p>
-  <p id="contextMsg" style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;font-weight:300;font-style:italic;min-height:1.2em;"></p>
+  <p id="contextMsg" class="results-note" style="margin-bottom:2rem;"></p>
 
-  <!-- ── EMOTIONAL BRIDGE ── -->
-  <div style="padding:2rem 1.8rem;background:var(--linen);border-top:2px solid rgba(61,92,56,0.08);margin-top:3.5rem;">
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:300;color:var(--forest);line-height:1.25;margin-bottom:0.9rem;">Från beräkning till konkret klimatnytta</h2>
-    <p style="font-size:0.88rem;color:var(--muted);font-weight:300;line-height:1.8;max-width:560px;">Din beräkning ger en konkret bild av din klimatpåverkan. Genom att koppla den till svensk skog skapas faktisk klimatnytta — inte bara en kompensation på papper.</p>
-  </div>
-
-  <!-- ── PAYMENT BLOCK ── -->
-  <div class="tool-lead" id="paymentBlock">
-    <span class="tool-lead-eyebrow">Nästa steg</span>
-    <h3 class="tool-lead-h">Klimatkompensation kopplad till svensk skog</h3>
-
-    <!-- Plan selector -->
-    <div style="display:flex;gap:0.5rem;margin:1.5rem 0 1rem;flex-wrap:wrap;">
-      <button id="plan-month"  class="btn btn-sm btn-plan"        onclick="selectPlan('month')">1 månads utsläpp</button>
-      <button id="plan-year"   class="btn btn-sm btn-plan active"  onclick="selectPlan('year')">Helårskompensation</button>
-      <button id="plan-custom" class="btn btn-sm btn-plan"         onclick="selectPlan('custom')">Anpassa mängd</button>
-    </div>
-
-    <!-- Custom tons input -->
-    <div id="customTonsRow" style="display:none;margin-bottom:1.2rem;">
-      <span class="label">Antal ton att kompensera</span>
-      <input type="number" id="customTons" value="5" min="1" max="50" step="0.5" oninput="updatePaymentUI()" style="width:100px;margin-top:0.4rem;padding:0.5rem 0.8rem;border:1px solid rgba(61,92,56,0.3);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--forest);">
-    </div>
-
-    <!-- Price display -->
-    <div style="margin:0.5rem 0 1.8rem;padding:1.2rem 1.5rem;background:rgba(61,92,56,0.05);border:1px solid rgba(61,92,56,0.12);">
-      <span id="priceMain" style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--forest);letter-spacing:-0.01em;">—</span>
-      <span id="priceSub" style="font-family:'DM Sans',sans-serif;font-size:0.8rem;color:var(--muted);font-weight:300;display:block;margin-top:0.2rem;"></span>
-    </div>
-
-    <!-- Primary CTA -->
-    <button id="payBtn" class="btn btn-primary btn-full" onclick="initiatePayment()">Kompensera mina utsläpp</button>
-    <p style="font-size:0.74rem;color:var(--muted);margin-top:0.8rem;font-weight:300;">Vi bekräftar din klimatkompensation och skickar dokumentation per e-post.</p>
-    <p style="font-size:0.74rem;color:var(--muted);margin-top:0.3rem;font-weight:300;">Ingen bindning.</p>
-  </div>
-
-  <!-- ── LEAD FALLBACK ── -->
-  <div class="lead-fallback" style="border-top:1px solid rgba(61,92,56,0.1);">
-    <p style="font-size:0.8rem;color:var(--muted);font-weight:300;margin-bottom:0.8rem;">Vill du läsa mer om hur det fungerar?</p>
-    <form class="tool-lead-form" style="flex-wrap:wrap;gap:0.5rem;" onsubmit="submitToolLead(event,this)">
-      <input type="hidden" name="tool" value="klimatkompensera">
-      <input type="hidden" name="tier" id="leadTier" value="mid">
-      <input type="hidden" name="calc_value" id="leadValue" value="">
-      <input type="email" name="email" placeholder="Din e-postadress" required style="flex:1;min-width:180px;">
-      <button type="submit" class="btn btn-sm btn-outline-light" style="white-space:nowrap;">Få mer information →</button>
-    </form>
-    <span class="tool-lead-trust" style="display:block;margin-top:0.6rem;">Ingen förpliktelse. Du tar nästa steg när du är redo.</span>
-  </div>
-
-  <!-- PROCESS TRANSPARENCY -->
-  <div class="process-strip">
-    <div class="process-strip-title">Vad händer när du klimatkompenserar här?</div>
-    <p class="process-strip-ingress">Renatum säljer inte anonyma klimatcertifikat från andra sidan världen. Modellen bygger på verkliga svenska fastigheter, analys och spårbar klimatnytta.</p>
-    <div class="process-blocks">
-      <div class="process-block">
-        <span class="process-block-label">1. Analys</span>
-        <p class="process-block-text">Varje fastighet ser olika ut. Därför börjar processen med att analysera skogens potential, förutsättningar och långsiktiga möjlighet att bidra till klimatnytta.</p>
-      </div>
-      <div class="process-block-div"></div>
-      <div class="process-block">
-        <span class="process-block-label">2. Affärsunderlag</span>
-        <p class="process-block-text">Om fastigheten är relevant tas underlag fram för att bedöma om en faktisk klimataffär är möjlig — med fokus på transparens och spårbarhet.</p>
-      </div>
-      <div class="process-block-div"></div>
-      <div class="process-block">
-        <span class="process-block-label">3. Klimatnytta</span>
-        <p class="process-block-text">Målet är inte abstrakta certifikat, utan klimatnytta som går att förstå, följa och koppla till verkliga svenska skogsfastigheter.</p>
-      </div>
-    </div>
-    <p class="process-strip-note">Alla fastigheter passar inte för klimatmarknaden. Därför bygger modellen på analys före löften.</p>
-  </div>
-
-  <div class="comparison" style="margin-top:3rem;">
-    <span class="comp-title">Varför klimatkompensera med svensk skog?</span>
+  <div class="comparison">
+    <span class="comp-title">Så minskar du utsläppen</span>
     <div class="comp-row">
-      <div class="comp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="1.8"><path d="M12 22V12m0 0C12 7 7 4 2 6m10 6c0-5 5-8 10-6"/></svg></div>
-      <span class="comp-text"><strong>Svensk skog</strong> — lokal, besökbar, med adress på kartan</span>
+      <span class="comp-text"><strong>Flyg</strong> — en långresa mindre gör ofta större skillnad än många små åtgärder.</span>
     </div>
     <div class="comp-row">
-      <div class="comp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-      <span class="comp-text"><strong>Spårbara projekt</strong> — du vet exakt var din kompensation gör nytta</span>
+      <span class="comp-text"><strong>Bil</strong> — kör färre mil, samåk eller välj el när bilen ändå ska bytas.</span>
     </div>
     <div class="comp-row">
-      <div class="comp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
-      <span class="comp-text"><strong>Verklig klimatnytta</strong> — inte abstrakta certifikat i länder du aldrig kan verifiera</span>
+      <span class="comp-text"><strong>Boende</strong> — sänk värmen, täta och isolera. Byt ut el- eller oljevärme om du har det.</span>
     </div>
-    <p class="note">Din kompensation finansierar klimataffärer mellan svenska markägare och företag — du är en del av samma kedja.</p>
+    <div class="comp-row">
+      <span class="comp-text"><strong>Konsumtion</strong> — ät mindre nötkött, köp begagnat och använd det du har längre.</span>
+    </div>
+    <p class="note">Renatum säljer ingen klimatkompensation till privatpersoner. Äger du skog? <a href="co2" style="color:inherit;">Beräkna hur mycket den binder →</a></p>
   </div>
 </div>
 
@@ -223,13 +140,6 @@ var EMISSIONS = {
   livsstil:  { lag:    0.8,   normal: 2.0,  hog:      3.5 }
 };
 var BASE          = 1.0;
-var PRICE_PER_TON = 200;
-
-// ── STATE ─────────────────────────────────────────────────────
-var _tons     = 0;
-var _krMon    = 0;
-var _krYear   = 0;
-var _planMode = 'year'; // 'month' | 'year' | 'custom'
 
 // ── CALCULATION ───────────────────────────────────────────────
 function calc() {
@@ -239,40 +149,25 @@ function calc() {
     + EMISSIONS.flyg[document.getElementById('flyg').value]
     + EMISSIONS.livsstil[document.getElementById('livsstil').value];
 
-  _tons   = Math.round(tons * 10) / 10;
-  _krYear = Math.round(_tons * PRICE_PER_TON / 10) * 10;
-  _krMon  = Math.round(_krYear / 12 / 10) * 10;
-
-  document.getElementById('resultTons').textContent   = _tons.toFixed(1);
-  document.getElementById('resultKrMon').textContent  = _krMon.toLocaleString('sv-SE');
-  document.getElementById('resultKrYear').textContent = _krYear.toLocaleString('sv-SE');
-
-  updateBenchmark(_tons);
-  updatePaymentUI();
+  tons = Math.round(tons * 10) / 10;
+  document.getElementById('resultTons').textContent = tons.toFixed(1);
+  updateBenchmark(tons);
 }
 
 // ── UI ────────────────────────────────────────────────────────
 function updateBenchmark(tons) {
   var msg   = document.getElementById('benchmarkMsg');
-  var extra = document.getElementById('benchmarkExtra');
-  var tier  = document.getElementById('leadTier');
   if (!msg) return;
 
   if (tons < 5) {
     msg.innerHTML = 'Du ligger <strong>under genomsnittet</strong> i Sverige (~7 ton CO₂/år)';
     msg.className = 'benchmark-msg benchmark-high';
-    if (extra) extra.textContent = 'Du ligger under genomsnittet för en vuxen i Sverige.';
-    if (tier) tier.value = 'low';
   } else if (tons <= 7) {
     msg.innerHTML = 'Du ligger <strong>i linje med genomsnittet</strong> i Sverige (~7 ton CO₂/år)';
     msg.className = 'benchmark-msg benchmark-mid';
-    if (extra) extra.textContent = '';
-    if (tier) tier.value = 'mid';
   } else {
     msg.innerHTML = 'Du ligger <strong>över genomsnittet</strong> i Sverige (~7 ton CO₂/år)';
     msg.className = 'benchmark-msg benchmark-low';
-    if (extra) extra.textContent = 'Du ligger över genomsnittet för en vuxen i Sverige.';
-    if (tier) tier.value = 'high';
   }
 
   var ctx = document.getElementById('contextMsg');
@@ -280,89 +175,6 @@ function updateBenchmark(tons) {
     var flights = Math.round(tons / 0.5);
     ctx.textContent = 'Det motsvarar ungefär ' + flights + ' envägsresor med flyg inom Europa.';
   }
-}
-
-function selectPlan(mode) {
-  _planMode = mode;
-  ['month', 'year', 'custom'].forEach(function(p) {
-    var btn = document.getElementById('plan-' + p);
-    if (!btn) return;
-    btn.classList.toggle('active', p === mode);
-  });
-  var row = document.getElementById('customTonsRow');
-  if (row) row.style.display = mode === 'custom' ? '' : 'none';
-  updatePaymentUI();
-}
-
-function updatePaymentUI() {
-  var priceMain = document.getElementById('priceMain');
-  var priceSub  = document.getElementById('priceSub');
-  var payBtn    = document.getElementById('payBtn');
-  var leadValue = document.getElementById('leadValue');
-  if (!priceMain) return;
-
-  var amount, subLabel, btnLabel;
-
-  if (_planMode === 'month') {
-    amount   = _krMon;
-    subLabel = 'kr — kompenserar ' + (_tons / 12).toFixed(1) + ' ton CO₂ (en månads utsläpp)';
-    btnLabel = 'Kompensera en månads utsläpp';
-  } else if (_planMode === 'year') {
-    amount   = _krYear;
-    subLabel = 'kr/år — full kompensation för ' + _tons.toFixed(1) + ' ton CO₂';
-    btnLabel = 'Kompensera ett års utsläpp';
-  } else {
-    var ct   = parseFloat(document.getElementById('customTons').value) || 1;
-    amount   = Math.round(ct * PRICE_PER_TON / 10) * 10;
-    subLabel = 'kr — kompenserar ' + ct.toFixed(1) + ' ton CO₂';
-    btnLabel = 'Kompensera ' + ct.toFixed(1) + ' ton CO₂';
-  }
-
-  priceMain.textContent = amount.toLocaleString('sv-SE');
-  priceSub.textContent  = subLabel;
-  if (payBtn)    payBtn.textContent    = btnLabel;
-  if (leadValue) leadValue.value       = _tons;
-}
-
-// ── PAYMENT ───────────────────────────────────────────────────
-function initiatePayment() {
-  var ct     = _planMode === 'custom' ? (parseFloat(document.getElementById('customTons').value) || 1) : _tons;
-  var amount = _planMode === 'month' ? _krMon : _planMode === 'year' ? _krYear : Math.round(ct * PRICE_PER_TON / 10) * 10;
-
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event:           'payment_intent',
-    payment_tool:    'klimatkompensera',
-    payment_plan:    _planMode,
-    payment_tons:    ct,
-    payment_amount:  amount
-  });
-  console.log('[Renatum] payment_intent', { plan: _planMode, tons: ct, amount: amount });
-
-  // TODO: replace body below with Stripe Checkout redirect
-  // window.location.href = buildStripeUrl({ tons: ct, amount: amount, plan: _planMode });
-  showPaymentPending(ct, amount);
-}
-
-function showPaymentPending(tons, amount) {
-  var block = document.getElementById('paymentBlock');
-  if (!block) return;
-  block.innerHTML =
-    '<span class="tool-lead-eyebrow">Nästan klart</span>'
-  + '<h3 class="tool-lead-h">Betalning med kort — kommer snart</h3>'
-  + '<p class="tool-lead-p">Vi håller på att koppla upp kortbetalning via Stripe. Lämna din e-postadress så meddelar vi dig när det är klart — vi förbereder din kompensation på <strong>' + tons.toFixed(1) + ' ton CO₂</strong> (' + amount.toLocaleString('sv-SE') + ' kr).</p>'
-  + '<form class="tool-lead-form" onsubmit="submitPaymentIntent(event,this)">'
-  + '<input type="hidden" name="tool" value="klimatkompensera-betalning">'
-  + '<input type="hidden" name="tier" value="high">'
-  + '<input type="hidden" name="calc_value" value="' + tons + '">'
-  + '<input type="email" name="email" placeholder="Din e-postadress" required style="flex:1;min-width:200px;">'
-  + '<button type="submit">Meddela mig när betalning öppnar →</button>'
-  + '</form>'
-  + '<span class="tool-lead-trust">Ingen förpliktelse. Du tar nästa steg när du är redo.</span>';
-}
-
-function submitPaymentIntent(e, form) {
-  submitToolLead(e, form);
 }
 
 // ── INIT ──────────────────────────────────────────────────────
