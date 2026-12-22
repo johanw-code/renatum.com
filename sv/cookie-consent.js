@@ -7,14 +7,46 @@
   // ── Helpers ────────────────────────────────────────────────────────────────
   function gtag() { window.dataLayer.push(arguments); }
 
-  function applyConsent(prefs) {
-    gtag('consent', 'update', {
-      analytics_storage:    prefs.analytics ? 'granted' : 'denied',
-      ad_storage:           prefs.marketing ? 'granted' : 'denied',
-      ad_user_data:         prefs.marketing ? 'granted' : 'denied',
-      ad_personalization:   prefs.marketing ? 'granted' : 'denied',
-      functionality_storage: 'granted'
+  var GTM_ID = 'GTM-53FKLKLN';
+  var gtmLoaded = false;
+
+  // Google laddas först när besökaren har sagt ja till statistik.
+  function loadGtm() {
+    if (gtmLoaded) return;
+    gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.length = 0;   // skicka inte händelser från före samtycket
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
     });
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(s);
+  }
+
+  function clearGaCookies() {
+    var host = location.hostname, parent = host.split('.').slice(-2).join('.');
+    document.cookie.split(';').forEach(function(c) {
+      var name = c.split('=')[0].trim();
+      if (!/^_g(a|id|at)/.test(name)) return;
+      ['', ';domain=' + host, ';domain=.' + host, ';domain=.' + parent].forEach(function(d) {
+        document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d;
+      });
+    });
+  }
+
+  function applyConsent(prefs) {
+    if (prefs.analytics) { loadGtm(); return; }
+    if (gtmLoaded) {
+      gtag('consent', 'update', { analytics_storage: 'denied' });
+      clearGaCookies();
+      location.reload();   // enda sättet att få bort ett redan laddat skript
+      return;
+    }
+    clearGaCookies();
   }
 
   function savePrefs(prefs) {
@@ -57,12 +89,12 @@
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Cookie-inställningar');
     banner.innerHTML =
-      '<p>Vi använder cookies för att analysera trafik och förbättra din upplevelse. ' +
+      '<p>Får vi använda Google Analytics för att se hur sajten används? Inget skickas dit om du säger nej. ' +
       'Läs mer i vår <a href="/sv/integritetspolicy">integritetspolicy</a>.</p>' +
       '<div class="cookie-actions">' +
         '<button class="cookie-btn cookie-btn-settings" id="cookie-open-settings">Anpassa</button>' +
-        '<button class="cookie-btn cookie-btn-decline" id="cookie-decline">Avvisa alla</button>' +
-        '<button class="cookie-btn cookie-btn-accept" id="cookie-accept">Acceptera alla</button>' +
+        '<button class="cookie-btn cookie-btn-decline" id="cookie-decline">Nej tack</button>' +
+        '<button class="cookie-btn cookie-btn-accept" id="cookie-accept">Ja, det går bra</button>' +
       '</div>';
     document.body.appendChild(banner);
 
@@ -72,14 +104,14 @@
     });
 
     document.getElementById('cookie-accept').addEventListener('click', function() {
-      var prefs = { necessary: true, analytics: true, marketing: true };
+      var prefs = { necessary: true, analytics: true };
       savePrefs(prefs);
       applyConsent(prefs);
       hideBanner();
     });
 
     document.getElementById('cookie-decline').addEventListener('click', function() {
-      var prefs = { necessary: true, analytics: false, marketing: false };
+      var prefs = { necessary: true, analytics: false };
       savePrefs(prefs);
       applyConsent(prefs);
       hideBanner();
@@ -97,7 +129,6 @@
 
     var prefs = savedPrefs || loadPrefs() || {};
     var analyticsChecked = prefs.analytics ? 'checked' : '';
-    var marketingChecked = prefs.marketing ? 'checked' : '';
 
     var modal = document.createElement('div');
     modal.id = 'cookie-modal';
@@ -125,22 +156,11 @@
               '<span class="cookie-toggle-slider"></span>' +
             '</label>' +
           '</div>' +
-          '<p class="cookie-category-desc">Hjälper oss förstå hur besökare använder sidan (Google Analytics).</p>' +
-        '</div>' +
-
-        '<div class="cookie-category">' +
-          '<div class="cookie-category-header">' +
-            '<span class="cookie-category-title">Marknadsföring</span>' +
-            '<label class="cookie-toggle">' +
-              '<input type="checkbox" id="consent-marketing" ' + marketingChecked + '>' +
-              '<span class="cookie-toggle-slider"></span>' +
-            '</label>' +
-          '</div>' +
-          '<p class="cookie-category-desc">Används för att visa relevanta annonser (Google Ads).</p>' +
+          '<p class="cookie-category-desc">Visar hur sidan används (Google Analytics). Laddas bara om du säger ja.</p>' +
         '</div>' +
 
         '<div class="cookie-modal-actions">' +
-          '<button class="cookie-btn cookie-btn-decline" id="modal-decline">Avvisa alla</button>' +
+          '<button class="cookie-btn cookie-btn-decline" id="modal-decline">Nej tack</button>' +
           '<button class="cookie-btn cookie-btn-accept" id="modal-save">Spara val</button>' +
         '</div>' +
       '</div>';
@@ -156,8 +176,7 @@
     document.getElementById('modal-save').addEventListener('click', function() {
       var prefs = {
         necessary: true,
-        analytics: document.getElementById('consent-analytics').checked,
-        marketing: document.getElementById('consent-marketing').checked
+        analytics: document.getElementById('consent-analytics').checked
       };
       savePrefs(prefs);
       applyConsent(prefs);
@@ -166,7 +185,7 @@
     });
 
     document.getElementById('modal-decline').addEventListener('click', function() {
-      var prefs = { necessary: true, analytics: false, marketing: false };
+      var prefs = { necessary: true, analytics: false };
       savePrefs(prefs);
       applyConsent(prefs);
       hideModal();
@@ -178,10 +197,10 @@
   function init() {
     var saved = loadPrefs();
     if (saved) {
-      // Already consented — apply and load GTM silently
+      // Valet är redan gjort
       applyConsent(saved);
     } else {
-      // First visit — show banner, GTM waits
+      // Första besöket: fråga, ladda inget från Google Analytics
       injectBanner();
     }
 

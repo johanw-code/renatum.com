@@ -28,7 +28,7 @@ var SITE_FOOTER = '<footer class="footer">' +
     '</div>' +
     '<div class="footer-col"><h4>Tjänster</h4><ul><li><a href="/sv/co2">CO₂-analys</a></li><li><a href="/sv/priser">Genomgång</a></li><li><a href="/sv/klimatkompensera">Klimatavtryck</a></li><li><a href="/sv/foretag">För företag</a></li></ul></div>' +
     '<div class="footer-col"><h4>Om Renatum</h4><ul><li><a href="/sv/om-oss">Vad vi gör</a></li><li><a href="/sv/case">Så går det till</a></li><li><a href="/sv/faq">Vanliga frågor</a></li><li><a href="/sv/priser">Priser</a></li></ul></div>' +
-    '<div class="footer-col"><h4>Kontakt</h4><ul><li><a href="mailto:info@renatum.com">info@renatum.com</a></li><li><a href="/sv/#kontakt">Boka genomgång</a></li><li><a href="/sv/integritetspolicy">Integritetspolicy</a></li></ul></div>' +
+    '<div class="footer-col"><h4>Kontakt</h4><ul><li><a href="mailto:info@renatum.com">info@renatum.com</a></li><li><a href="/sv/#kontakt">Boka genomgång</a></li><li><a href="/sv/integritetspolicy">Integritetspolicy</a></li><li><a href="#" onclick="if(window.openCookieSettings)openCookieSettings();return false;">Cookie-inställningar</a></li></ul></div>' +
   '</div>' +
   '<div class="footer-bottom">' +
     '<p>© 2026 Renatum. Alla rättigheter förbehållna.</p>' +
@@ -179,3 +179,14 @@ function submitToolLead(e, form) {
     form.innerHTML = '<p style="font-family:\'DM Sans\',sans-serif;font-size:0.9rem;color:#3d5c38;font-weight:500;padding:0.5rem 0;">Tack — vi återkommer med en konkret bedömning.</p>';
   });
 }
+
+// ── Information vid insamling: visas sist i varje formulär ─────────────────
+(function() {
+  document.querySelectorAll('form').forEach(function(form) {
+    var p = document.createElement('p');
+    p.className = 'form-privacy';
+    p.style.cssText = "flex-basis:100%;width:100%;margin:0.7rem 0 0;font-family:'DM Sans',sans-serif;font-size:0.78rem;line-height:1.6;text-align:left;color:#4f5b4b;";
+    p.innerHTML = 'Uppgifterna används bara för att svara dig och skickas via tjänsten Formsubmit. <a href="/sv/integritetspolicy" style="color:inherit;text-decoration:underline;">Så hanterar vi dem</a>.';
+    form.appendChild(p);
+  });
+})();
