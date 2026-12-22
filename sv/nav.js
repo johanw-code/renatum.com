@@ -97,6 +97,59 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+// ── Skicka formulär (används av alla sidor) ──────────────────────────────
+// Visar tack först när mottagaren har bekräftat. Vid fel ligger allt ifyllt kvar.
+function sendLead(form, payload, onSent) {
+  if (form.dataset.sending) return;
+  form.dataset.sending = '1';
+  var btn = form.querySelector('[type="submit"]');
+  var label = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Skickar…'; }
+  var old = form.querySelector('.lead-error');
+  if (old) old.remove();
+
+  var ctrl = new AbortController();
+  var timer = setTimeout(function() { ctrl.abort(); }, 15000);
+
+  fetch('https://formsubmit.co/ajax/info@renatum.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload),
+    signal: ctrl.signal
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
+  .then(function(d) {
+    // Formsubmit svarar 200 även vid vissa fel, med success "false".
+    if (String(d.success) !== 'true') throw new Error(d.message || 'ej bekräftat');
+  })
+  .then(function() { return true; }, function(err) {
+    console.error('[Formulär]', err);
+    return false;
+  })
+  .then(function(sent) {
+    clearTimeout(timer);
+    delete form.dataset.sending;
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+    if (sent) { onSent(); return; }
+    var p = document.createElement('p');
+    p.className = 'lead-error';
+    p.setAttribute('role', 'alert');
+    p.style.cssText = "flex-basis:100%;width:100%;margin:0.8rem 0 0;padding:0.7rem 0.9rem;background:#fff;color:#9b1c1c;border:1px solid #9b1c1c;font-family:'DM Sans',sans-serif;font-size:0.9rem;";
+    p.appendChild(document.createTextNode('Vi kunde inte bekräfta att meddelandet kom fram. Försök igen eller mejla '));
+    var a = document.createElement('a');
+    a.href = 'mailto:info@renatum.com';
+    a.textContent = 'info@renatum.com';
+    a.style.cssText = 'color:inherit;text-decoration:underline;';
+    p.appendChild(a);
+    p.appendChild(document.createTextNode('.'));
+    form.appendChild(p);
+    p.scrollIntoView({ block: 'center' });   // annars kan cookierutan täcka texten
+  });
+}
+
 // ── Tool lead capture (shared across all tool pages) ──────────────────────
 function submitToolLead(e, form) {
   e.preventDefault();
@@ -114,10 +167,7 @@ function submitToolLead(e, form) {
     lead_has_phone:  data.phone       ? 'yes' : 'no'
   });
 
-  fetch('https://formsubmit.co/ajax/info@renatum.com', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({
+  sendLead(form, {
       _subject: 'Ny lead: ' + (data.tool || 'okänt') + ' — tier ' + (data.tier || '?'),
       verktyg:  data.tool        || '',
       tier:     data.tier        || '',
@@ -125,8 +175,7 @@ function submitToolLead(e, form) {
       areal:    data.areal       || '',
       telefon:  data.phone       || '',
       epost:    data.email       || ''
-    })
+  }, function() {
+    form.innerHTML = '<p style="font-family:\'DM Sans\',sans-serif;font-size:0.9rem;color:#3d5c38;font-weight:500;padding:0.5rem 0;">Tack — vi återkommer med en konkret bedömning.</p>';
   });
-
-  form.innerHTML = '<p style="font-family:\'DM Sans\',sans-serif;font-size:0.9rem;color:#3d5c38;font-weight:500;padding:0.5rem 0;">Tack — vi återkommer med en konkret bedömning.</p>';
 }

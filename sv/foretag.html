@@ -494,20 +494,16 @@ function submitForetagLead(e, form) {
   window.dataLayer=window.dataLayer||[];
   window.dataLayer.push({event:'lead_capture', lead_tool:'foretag', lead_tier:data.tier||'mid', lead_calc_value:data.volym_co2||''});
 
-  fetch('https://formsubmit.co/ajax/info@renatum.com',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({
+  sendLead(form, {
       _subject:'Ny lead: foretag — '+(data.tier||'?')+' risk',
       verktyg:'foretag', tier:data.tier||'', foretag:data.foretag||'',
       namn:data.namn||'', epost:data.email||'', volym:data.volym_co2||'',
       quiz_s1:data.quiz_s1||'', quiz_s2:data.quiz_s2||'', quiz_s3:data.quiz_s3||''
-    })
+  }, function() {
+    document.getElementById('foretagForm').style.display='none';
+    document.getElementById('formTack').style.display='block';
+    try { sessionStorage.setItem('foretag_form_done', '1'); } catch(e) {}
   });
-
-  document.getElementById('foretagForm').style.display='none';
-  document.getElementById('formTack').style.display='block';
-  try { sessionStorage.setItem('foretag_form_done', '1'); } catch(e) {}
 }
 
 // ── Conversion feedback ────────────────────────────────────────────────────
@@ -566,7 +562,7 @@ function submitForetagLead(e, form) {
 })();
 </script>
 
-<script src="nav.js"></script>
+<script src="nav.js?v=2"></script>
 <script src="cookie-consent.js"></script>
 </body>
 </html>
