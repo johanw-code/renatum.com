@@ -151,11 +151,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="metric"><span class="metric-l">Virkesvärde</span><span class="metric-n" id="mVirke">—</span></div>
       <div class="metric"><span class="metric-l">Region-index</span><span class="metric-n" id="mRegion">—</span></div>
     </div>
-    <p class="results-note" style="margin-top:1.5rem;">Baserat på faktiska marknadstransaktioner och klimatprojekt i Sverige</p>
+    <p class="results-note" style="margin-top:1.5rem;">Schablonberäkning, inte en fastighetsvärdering</p>
     <div id="benchmarkMsg" class="benchmark-msg"></div>
     <div class="cta-box" style="margin-top:1rem;">
       <div class="cta-title">Nu vet du vad fastigheten är värd — <em>låt oss beräkna vad den kan ge</em></div>
-      <div class="cta-sub">Marknadsvärdet är grunden. Renatum lägger till CO₂-potential, realistisk intäktsplan och en affärsstruktur som fungerar. Kostnadsfri genomgång.</div>
+      <div class="cta-sub">Marknadsvärdet är grunden. Vi kan också bedöma om kolkrediter är aktuella. Kostnadsfri genomgång.</div>
       <form class="tool-lead-form" onsubmit="submitToolLead(event,this)" style="max-width:100%;margin:1.5rem 0 0;">
         <input type="hidden" name="tool" value="vardering">
         <input type="hidden" name="tier" id="leadTier" value="">
@@ -242,7 +242,7 @@ function updateBenchmarkVar(totalVal) {
   if (!msg) return;
   if (valueField) valueField.value = Math.round(totalVal);
   if (totalVal >= 3000000) {
-    msg.textContent = 'Din fastighet är i ett segment där klimataffärer är fullt möjliga — och potentialen överstiger enbart virkesvärdet.';
+    msg.textContent = 'Fastighetens beräknade värde är högt. Om kolkrediter kan vara aktuella kräver en egen bedömning.';
     msg.className = 'benchmark-msg benchmark-high';
     if (tierField) tierField.value = 'high';
     if (phoneField) phoneField.style.display = '';
