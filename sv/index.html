@@ -537,29 +537,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 function submitCo2Lead(e) {
   e.preventDefault();
   var email = document.getElementById('co2Email').value;
-  fetch('https://formsubmit.co/ajax/info@renatum.com', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({
+  sendLead(e.target, {
       _subject: 'Ny lead: startsida — CO₂-analys',
       kalla: 'startsida',
       epost: email
-    })
-  })
-  .then(function(r) { return r.json(); })
-  .then(function(d) { console.log('[Formsubmit co2Lead]', d); })
-  .catch(function(err) { console.error('[Formsubmit co2Lead error]', err); });
-  document.getElementById('co2LeadForm').style.display = 'none';
-  document.getElementById('co2LeadMsg').style.display = 'block';
+  }, function() {
+    document.getElementById('co2LeadForm').style.display = 'none';
+    document.getElementById('co2LeadMsg').style.display = 'block';
+  });
 }
 
 function submitKontakt(e) {
   e.preventDefault();
   var f = e.target;
-  fetch('https://formsubmit.co/ajax/info@renatum.com', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({
+  sendLead(f, {
       _subject: 'Ny kontaktförfrågan: ' + (f.roll.value || 'ej angett'),
       roll:       f.roll.value        || '',
       fornamn:    f.fornamn.value     || '',
@@ -567,15 +558,12 @@ function submitKontakt(e) {
       epost:      f.epost.value       || '',
       telefon:    f.telefon.value     || '',
       meddelande: f.meddelande.value  || ''
-    })
-  })
-  .then(function(r) { return r.json(); })
-  .then(function(d) { console.log('[Formsubmit kontakt]', d); })
-  .catch(function(err) { console.error('[Formsubmit kontakt error]', err); });
-  f.innerHTML = '<p style="font-family:\'DM Sans\',sans-serif;font-size:0.9rem;color:#3d5c38;font-weight:500;padding:1rem 0;">Tack — vi återkommer med en konkret bedömning.</p>';
+  }, function() {
+    f.innerHTML = '<p style="font-family:\'DM Sans\',sans-serif;font-size:0.9rem;color:#3d5c38;font-weight:500;padding:1rem 0;">Tack — vi återkommer med en konkret bedömning.</p>';
+  });
 }
 </script>
-<script src="nav.js"></script>
+<script src="nav.js?v=2"></script>
 <script src="cookie-consent.js"></script>
 </body>
 </html>
