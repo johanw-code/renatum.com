@@ -6,13 +6,13 @@
   <meta name="description" content="Beräkna hur mycket koldioxid din skog binder per år och vad det är värt på klimatmarknaden. Gratis CO₂-kalkylator för skogsmark med trädslag, areal och bonitet.">
   <meta name="keywords" content="co2 kalkylator, koldioxidbindning skog, skog koldioxid, co2 skog, klimatkalkylator, skogens koldioxidupptag, bonitet skog, avkastning skog, klimatkompensation">
   <meta name="author" content="Renatum AB">
-  <meta property="og:title" content="CO₂-kalkylator för skog — Beräkna koldioxidbindning & klimatintäkt | Renatum">
+  <meta property="og:title" content="CO₂-kalkylator för skog — Beräkna koldioxidbindning | Renatum">
   <meta property="og:description" content="Beräkna hur mycket koldioxid din skog binder per år och vad det är värt på klimatmarknaden. Gratis CO₂-kalkylator för skogsmark med trädslag, areal och bonitet.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Renatum">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="CO₂-kalkylator för skog — Renatum">
-  <meta name="twitter:description" content="Beräkna hur mycket koldioxid din skog binder per år. Gratis kalkylator för markägare med uppskattning av klimatintäkter.">
+  <meta name="twitter:description" content="Beräkna hur mycket koldioxid din skog binder per år. Gratis kalkylator för markägare.">
   <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -36,7 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <link rel="stylesheet" href="cookie-consent.css">
 <link rel="canonical" href="https://renatum.com/sv/co2">
-<title>CO₂-kalkylator för skog — Beräkna koldioxidbindning & klimatintäkt | Renatum</title>
+<title>CO₂-kalkylator för skog — Beräkna koldioxidbindning | Renatum</title>
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +87,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
-  <div class="results">
+  <div class="results" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
     <div class="res-cell">
       <span class="res-label">Bindning per år</span>
       <span class="res-num" id="perYear">—</span>
@@ -98,13 +98,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="res-num" id="perHa">—</span>
       <span class="res-unit">ton CO₂/ha/år</span>
     </div>
-    <div class="res-cell">
-      <span class="res-label">Marknadsvärde CO₂*</span>
-      <span class="res-num" id="marketVal">—</span>
-      <span class="res-unit">kr/år (ca 1 000 kr/ton)</span>
-    </div>
   </div>
-  <p class="results-note">Baserat på verkliga projekt i Sverige</p>
+  <p class="results-note">Schablonberäkning efter trädslag och ålder</p>
   <div id="benchmarkMsg" class="benchmark-msg"></div>
 
   <div class="comparison">
@@ -121,12 +116,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="comp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 0-2-2z"/></svg></div>
       <span class="comp-text"><strong id="cmpHomes">—</strong> svenska hushålls årliga klimatavtryck</span>
     </div>
-    <p class="note">* Baserat på frivillig koldioxidmarknad. Priser varierar kraftigt beroende på certifiering och köpare. Värdena är uppskattningar baserade på svenska skogsstyrelsens genomsnittsvärden.</p>
+    <p class="note">Siffrorna visar ungefär hur mycket skogen binder. De visar inte hur många krediter som går att sälja. För det krävs en åtgärd utöver det vanliga skogsbruket, till exempel uppskjuten avverkning.</p>
   </div>
   <div class="tool-lead">
     <span class="tool-lead-eyebrow">Nästa steg</span>
-    <h3 class="tool-lead-h">Vad är din skog värd på klimatmarknaden?</h3>
-    <p class="tool-lead-p">Vi går igenom dina siffror och berättar exakt vad din fastighet kan ge — potential, pris per ton och förväntad årsintäkt. Kostnadsfritt.</p>
+    <h3 class="tool-lead-h">Kan din skog passa för kolkrediter?</h3>
+    <p class="tool-lead-p">Vi går igenom dina uppgifter och återkommer med en första bedömning: vad som talar för, vad som talar emot och vad som är osäkert. Kostnadsfritt.</p>
     <form class="tool-lead-form" onsubmit="submitToolLead(event,this)">
       <input type="hidden" name="tool" value="co2">
       <input type="hidden" name="tier" id="leadTier" value="">
@@ -140,7 +135,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <option value="over-500">Över 500 ha</option>
       </select>
       <input type="tel" id="leadPhone" name="phone" placeholder="Ditt telefonnummer" class="tool-lead-phone" style="display:none;">
-      <button type="submit">Berätta vad min skog kan ge</button>
+      <button type="submit">Få en första bedömning</button>
     </form>
     <div id="altLeadCta" style="display:none;margin-top:1.2rem;">
       <a href="markagare" class="tool-lead-alt-cta">Vill du se hur potentialen kan förbättras? →</a>
@@ -149,7 +144,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="tool-lead-process-title">Så här går det till</span>
       <ol class="tool-lead-steps">
         <li>Vi analyserar din fastighet</li>
-        <li>Vi återkommer med konkret potential</li>
+        <li>Vi återkommer med en första bedömning</li>
         <li>Vi visar hur en affär kan se ut</li>
       </ol>
     </div>
@@ -176,40 +171,38 @@ function calc(){
   const data=species[sp];
   const ratePerHa=data.rate[age]||data.rate['mellan'];
   const total=ratePerHa*ha;
-  const mval=Math.round(total*1000);
   document.getElementById('perYear').textContent=total.toFixed(1);
   document.getElementById('perHa').textContent=ratePerHa.toFixed(1);
-  document.getElementById('marketVal').textContent=mval.toLocaleString('sv-SE');
   document.getElementById('cmpFlights').textContent=Math.round(total/3.0);
   document.getElementById('cmpCars').textContent=Math.round(total/4.6);
   document.getElementById('cmpHomes').textContent=Math.round(total/7.5);
   document.getElementById('speciesInfo').textContent=data.info;
-  updateBenchmark(mval, ha, sp);
+  updateBenchmark(total, ha, sp);
 }
 
 const spNames={gran:'gran',tall:'tall',bjork:'björk',ek:'ek',al:'al',bland:'blandskog'};
-function updateBenchmark(mval, ha, sp){
+function updateBenchmark(ton, ha, sp){
   var msg=document.getElementById('benchmarkMsg');
   var phoneField=document.getElementById('leadPhone');
   var altCta=document.getElementById('altLeadCta');
   var tierField=document.getElementById('leadTier');
   var valueField=document.getElementById('leadValue');
   if(!msg) return;
-  if(valueField) valueField.value=mval;
-  if(mval>=300000){
-    msg.textContent='Din fastighet har reell potential på koldioxidmarknaden.';
+  if(valueField) valueField.value=ton.toFixed(1)+" ton CO2/ar";
+  if(ton>=300){
+    msg.textContent='Stor årlig bindning. Om det kan ge krediter beror på hur skogen annars skulle ha skötts.';
     msg.className='benchmark-msg benchmark-high';
     if(tierField) tierField.value='high';
     if(phoneField) phoneField.style.display='';
     if(altCta) altCta.style.display='none';
-  } else if(mval>=75000){
-    msg.textContent='Din skog presterar i linje med genomsnittet för '+spNames[sp]+' i Sverige.';
+  } else if(ton>=75){
+    msg.textContent='Bindningen är beräknad med schablon för '+spNames[sp]+'.';
     msg.className='benchmark-msg benchmark-mid';
     if(tierField) tierField.value='mid';
     if(phoneField) phoneField.style.display='none';
     if(altCta) altCta.style.display='none';
   } else {
-    msg.textContent='Fastighetens CO₂-potential är begränsad vid nuvarande parametrar.';
+    msg.textContent='Liten årlig bindning med de här uppgifterna.';
     msg.className='benchmark-msg benchmark-low';
     if(tierField) tierField.value='low';
     if(phoneField) phoneField.style.display='none';
