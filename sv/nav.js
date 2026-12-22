@@ -27,7 +27,7 @@ var SITE_FOOTER = '<footer class="footer">' +
       '<p class="footer-tagline">Vi kopplar ihop markägare, företag och privatpersoner i klimataffärer med svensk skog som grund.</p>' +
     '</div>' +
     '<div class="footer-col"><h4>Tjänster</h4><ul><li><a href="/sv/co2">CO₂-analys</a></li><li><a href="/sv/priser">Klimataffär</a></li><li><a href="/sv/klimatkompensera">Klimatkompensera</a></li><li><a href="/sv/priser">Enterprise</a></li></ul></div>' +
-    '<div class="footer-col"><h4>Om Renatum</h4><ul><li><a href="/sv/om-oss">Vad vi gör</a></li><li><a href="/sv/case">Case</a></li><li><a href="/sv/faq">Vanliga frågor</a></li><li><a href="/sv/priser">Priser</a></li></ul></div>' +
+    '<div class="footer-col"><h4>Om Renatum</h4><ul><li><a href="/sv/om-oss">Vad vi gör</a></li><li><a href="/sv/case">Så går det till</a></li><li><a href="/sv/faq">Vanliga frågor</a></li><li><a href="/sv/priser">Priser</a></li></ul></div>' +
     '<div class="footer-col"><h4>Kontakt</h4><ul><li><a href="mailto:info@renatum.com">info@renatum.com</a></li><li><a href="/sv/#kontakt">Boka genomgång</a></li><li><a href="/sv/integritetspolicy">Integritetspolicy</a></li></ul></div>' +
   '</div>' +
   '<div class="footer-bottom">' +
